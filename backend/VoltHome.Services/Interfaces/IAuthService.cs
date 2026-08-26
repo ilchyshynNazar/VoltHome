@@ -10,8 +10,6 @@ namespace VoltHome.Services.Interfaces;
 public interface IAuthService
 {
     Task<LoginResponse> LoginAsync(AuthLoginRequest request, CancellationToken ct);
-
     Task<ApplicationUser> RegisterAsync(RegisterUserRequest request, CancellationToken ct);
-
     Task<RefreshTokenResponse> RefreshTokenAsync(RefreshTokenRequest request, CancellationToken ct);
 }

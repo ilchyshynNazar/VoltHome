@@ -13,8 +13,6 @@ using VoltHome.Infrastructure.Repositories;
 using VoltHome.Services;
 using VoltHome.Services.BackgroundServices;
 using VoltHome.Services.Interfaces;
-using VoltHome.Services.Neural;
-using VoltHome.Services.Neural.Model;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -69,15 +67,9 @@ builder.Services.AddScoped<ISolarDashboardService, SolarDashboardService>();
 builder.Services.AddScoped<ISolarPaybackService, SolarPaybackService>();
 builder.Services.AddScoped<ISolarDailyAggregationService, SolarDailyAggregationService>();
 builder.Services.Configure<SolarEconomicsOptions>(
-    builder.Configuration.GetSection(SolarEconomicsOptions.SectionName));
+builder.Configuration.GetSection(SolarEconomicsOptions.SectionName));
 builder.Services.AddHostedService<SolarEnergyBackgroundService>();
 builder.Services.AddHostedService<SolarDailyBackgroundService>();
-
-builder.Services.AddSingleton<FeatureScaler>();
-builder.Services.AddSingleton<MlModelProvider>();
-builder.Services.AddScoped<INeuralNetworkService, MlpNetworkService>();
-//builder.Services.AddScoped<IRnnNetworkService, RnnNetworkService>();
-builder.Services.AddScoped<NeuralTrainerService>();
 
 builder.Services.AddScoped<ISolarSnapshotRepository, SolarSnapshotRepository>();
 builder.Services.AddScoped<ISolarStationRepository, SolarStationRepository>();
@@ -144,15 +136,6 @@ using (var scope = app.Services.CreateScope())
     await DatabaseSeeder.SeedAsync(context);
 }
 #endregion
-
-using (var scope = app.Services.CreateScope())
-{
-    var trainer = scope.ServiceProvider.GetRequiredService<NeuralTrainerService>();
-
-    Console.WriteLine(" STARTING NEURAL TRAINING DEBUG...");
-    await trainer.TrainAsync(CancellationToken.None);
-    Console.WriteLine(" TRAINING FINISHED");
-}
 
 #region PIPELINE
 if (app.Environment.IsDevelopment())

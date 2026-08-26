@@ -14,6 +14,7 @@ public class RegisterUserRequest
     public string FirstName { get; set; }
     public string LastName { get; set; }
 }
+
 public abstract class RegisterUserRequestValidator<T>
     : AbstractValidator<T>
     where T : RegisterUserRequest

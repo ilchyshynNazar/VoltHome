@@ -6,7 +6,5 @@ namespace VoltHome.Services.Interfaces;
 
 public interface IRnnNetworkService
 {
-    public Task<float> PredictNextHourAsync(
-            Guid stationId,
-            CancellationToken ct);
+    public Task<float> PredictNextHourAsync(Guid stationId, CancellationToken ct);
 }

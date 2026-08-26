@@ -6,7 +6,6 @@ using System.Threading.Tasks;
 using VoltHome.Contracts.Responses.SolarStation;
 using VoltHome.Domain.dbo;
 using VoltHome.Infrastructure;
-//using VoltHome.Infrastructure.Interfaces;
 using VoltHome.Services.Interfaces;
 
 namespace VoltHome.Services;
